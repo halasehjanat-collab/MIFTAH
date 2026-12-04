@@ -20,5 +20,9 @@ The sample property and building photographs are illustrative stock photos, not 
 | `neighborhood-shuafat.jpg` | [JoachimG, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2019-09-06_Shuafat.jpg) | Shuafat Main Street; CC BY-SA 4.0 |
 | `neighborhood-sheikh-jarrah.jpg` | [Hagai Agmon-Snir, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SheikhJarrahMay232023.jpg) | Verified Sheikh Jarrah view; CC BY-SA 4.0 |
 | `neighborhood-at-tur.jpg` | [יעקב, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A-Tur0913.JPG) | Martin Buber Street, At-Tur; CC BY-SA 4.0 |
+| `neighborhood-jabal-al-mukabbir.jpg` | [Tamarah, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gabbel3.jpg) | Jabal al-Mukabbir view; CC BY 3.0 |
+| `neighborhood-sur-baher.jpg` | [Hagai Agmon-Snir, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SurBaherDec102022_01.jpg) | Sur Baher neighborhood view; CC BY-SA 4.0 |
+| `neighborhood-kafr-aqab.jpg` | [Hagai Agmon-Snir, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KafrAqabAreaJan292023_05.jpg) | Kafr Aqab area view; CC BY-SA 4.0 |
+| `neighborhood-al-issawiya.jpg` | [Hagai Agmon-Snir, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AlIssawiyaDec032022_06.jpg) | Al-Issawiya neighborhood view; resized to 1200 px and re-encoded; CC BY-SA 4.0 |
 
-Wikimedia Commons images are used without alteration and retain their original CC BY-SA 4.0 terms. The neutral `placeholder.svg` is project-created line art and is used when a remote listing photo fails to load.
+Wikimedia Commons images are used without alteration under the licenses listed above. The neutral `placeholder.svg` is project-created line art and is used when a remote listing photo fails to load.

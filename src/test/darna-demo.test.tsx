@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Photo } from '@/components/darna-image';
-import { photos, properties, neighborhoods, emptyFilters, filterProperties, parseRequest } from '@/lib/darna-data';
+import { photos, properties, neighborhoods, emptyFilters, filterProperties, parseRequest, type PropertyType } from '@/lib/darna-data';
 
 describe('MIFTAH demo interactions', () => {
   it('turns a failed image into the neutral placeholder', () => {
@@ -22,6 +22,14 @@ describe('MIFTAH demo interactions', () => {
     expect(matches.map(property => property.id)).toContain('d4');
   });
 
+  it('provides a demo listing for every selectable property type', () => {
+    const types: PropertyType[] = ['apartment', 'house', 'studio', 'shop', 'warehouse', 'office', 'restaurant', 'commercial-building', 'land'];
+
+    for (const type of types) {
+      expect(filterProperties(properties, { ...emptyFilters, type })).not.toHaveLength(0);
+    }
+  });
+
   it('treats missing licensing evidence as unknown and filters advertiser claims without implying verification', () => {
     const claimed = { ...properties[0]!, licenseStatus: 'licensed' as const };
     expect(filterProperties([properties[1]!], { ...emptyFilters, license: 'unknown' })).toHaveLength(1);
@@ -29,12 +37,19 @@ describe('MIFTAH demo interactions', () => {
     expect(claimed.licenseStatus).toBe('licensed');
   });
 
-  it('includes all requested Jerusalem neighborhoods with mapped centers and neutral image fallback where photos are unavailable', () => {
-    for (const id of ['jabal-al-mukabbir', 'sur-baher', 'kafr-aqab', 'al-issawiya']) {
+  it('includes the requested Jerusalem neighborhoods with mapped centers and photos', () => {
+    const imageByNeighborhood = {
+      'jabal-al-mukabbir': '/images/neighborhood-jabal-al-mukabbir.jpg',
+      'sur-baher': '/images/neighborhood-sur-baher.jpg',
+      'kafr-aqab': '/images/neighborhood-kafr-aqab.jpg',
+      'al-issawiya': '/images/neighborhood-al-issawiya.jpg',
+    };
+
+    for (const [id, image] of Object.entries(imageByNeighborhood)) {
       const neighborhood = neighborhoods.find(item => item.id === id);
       expect(neighborhood?.center.lat).toBeGreaterThan(31.6);
       expect(neighborhood?.center.lng).toBeGreaterThan(35.1);
-      expect(neighborhood?.image).toBe(photos.placeholder);
+      expect(neighborhood?.image).toBe(image);
     }
   });
 });

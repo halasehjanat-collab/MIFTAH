@@ -7,6 +7,7 @@ import {
   HeadContent,
   Scripts,
   type ErrorComponentProps,
+  useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -125,11 +126,23 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const page =
+    pathname === "/building-dashboard" ? (
+      <Outlet />
+    ) : (
+      <Shell>
+        <Outlet />
+      </Shell>
+    );
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <DarnaProvider><Shell><Outlet /></Shell><Toaster position="top-center" /></DarnaProvider>
+      <DarnaProvider>
+        {page}
+        <Toaster position="top-center" />
+      </DarnaProvider>
     </QueryClientProvider>
   );
 }

@@ -14,6 +14,7 @@ import { Route as AgentDashboardRouteImport } from './routes/agent-dashboard'
 import { Route as AgentsRouteImport } from './routes/agents'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BuildingDashboardRouteImport } from './routes/building-dashboard'
 import { Route as BuildingsRouteImport } from './routes/buildings'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as DashboardRouteImport } from './routes/dashboard'
@@ -54,6 +55,11 @@ const AssistantRoute = AssistantRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuildingDashboardRoute = BuildingDashboardRouteImport.update({
+  id: '/building-dashboard',
+  path: '/building-dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuildingsRoute = BuildingsRouteImport.update({
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/agents': typeof AgentsRouteWithChildren
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
+  '/building-dashboard': typeof BuildingDashboardRoute
   '/buildings': typeof BuildingsRouteWithChildren
   '/compare': typeof CompareRoute
   '/dashboard': typeof DashboardRouteWithChildren
@@ -166,6 +173,7 @@ export interface FileRoutesByTo {
   '/agents': typeof AgentsRouteWithChildren
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
+  '/building-dashboard': typeof BuildingDashboardRoute
   '/buildings': typeof BuildingsRouteWithChildren
   '/compare': typeof CompareRoute
   '/dashboard': typeof DashboardRouteWithChildren
@@ -190,6 +198,7 @@ export interface FileRoutesById {
   '/agents': typeof AgentsRouteWithChildren
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
+  '/building-dashboard': typeof BuildingDashboardRoute
   '/buildings': typeof BuildingsRouteWithChildren
   '/compare': typeof CompareRoute
   '/dashboard': typeof DashboardRouteWithChildren
@@ -215,6 +224,7 @@ export interface FileRouteTypes {
     | '/agents'
     | '/assistant'
     | '/auth'
+    | '/building-dashboard'
     | '/buildings'
     | '/compare'
     | '/dashboard'
@@ -238,6 +248,7 @@ export interface FileRouteTypes {
     | '/agents'
     | '/assistant'
     | '/auth'
+    | '/building-dashboard'
     | '/buildings'
     | '/compare'
     | '/dashboard'
@@ -261,6 +272,7 @@ export interface FileRouteTypes {
     | '/agents'
     | '/assistant'
     | '/auth'
+    | '/building-dashboard'
     | '/buildings'
     | '/compare'
     | '/dashboard'
@@ -285,6 +297,7 @@ export interface RootRouteChildren {
   AgentsRoute: typeof AgentsRouteWithChildren
   AssistantRoute: typeof AssistantRoute
   AuthRoute: typeof AuthRoute
+  BuildingDashboardRoute: typeof BuildingDashboardRoute
   BuildingsRoute: typeof BuildingsRouteWithChildren
   CompareRoute: typeof CompareRoute
   DashboardRoute: typeof DashboardRouteWithChildren
@@ -334,6 +347,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/building-dashboard': {
+      id: '/building-dashboard'
+      path: '/building-dashboard'
+      fullPath: '/building-dashboard'
+      preLoaderRoute: typeof BuildingDashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/buildings': {
@@ -504,6 +524,7 @@ const rootRouteChildren: RootRouteChildren = {
   AgentsRoute: AgentsRouteWithChildren,
   AssistantRoute: AssistantRoute,
   AuthRoute: AuthRoute,
+  BuildingDashboardRoute: BuildingDashboardRoute,
   BuildingsRoute: BuildingsRouteWithChildren,
   CompareRoute: CompareRoute,
   DashboardRoute: DashboardRouteWithChildren,
