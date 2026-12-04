@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustrative property photo unavailable</title>
+  <rect width="1200" height="800" fill="#eeeae2"/>
+  <path d="M0 640h1200v160H0z" fill="#e3ded3"/>
+  <g fill="none" stroke="#b4aa98" stroke-linecap="round" stroke-linejoin="round" stroke-width="12">
+    <path d="M365 635V315l235-160 235 160v320M310 635h580M435 635V370h145v265M630 370h145v110H630zM630 515h145v120H630z"/>
+    <path d="M500 405h20m155 0h20m-175 65h20m155 0h20m-175 80h20m155 0h20"/>
+  </g>
+  <text x="600" y="720" text-anchor="middle" fill="#7c7367" font-family="Arial, sans-serif" font-size="28">PHOTO NOT PROVIDED</text>
+</svg>

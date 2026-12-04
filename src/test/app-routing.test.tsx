@@ -14,4 +14,20 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the integrated building-management dashboard route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/dashboard/buildings");
+
+    expect(matches.at(-1)?.routeId).toBe("/dashboard/buildings");
+  });
+
+  it("matches new customer, public-profile, and short-stay routes", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/profile").at(-1)?.routeId).toBe("/profile");
+    expect(router.matchRoutes("/agents/agent-1").at(-1)?.routeId).toBe("/agents/$id");
+    expect(router.matchRoutes("/stays").at(-1)?.routeId).toBe("/stays");
+    expect(router.matchRoutes("/neighborhoods/sur-baher").at(-1)?.routeId).toBe("/neighborhoods/$id");
+  });
 });

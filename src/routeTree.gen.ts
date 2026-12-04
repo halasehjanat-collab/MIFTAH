@@ -10,33 +10,293 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgentDashboardRouteImport } from './routes/agent-dashboard'
+import { Route as AgentsRouteImport } from './routes/agents'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BuildingsRouteImport } from './routes/buildings'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as ListPropertyRouteImport } from './routes/list-property'
+import { Route as NeighborhoodsRouteImport } from './routes/neighborhoods'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as StaysRouteImport } from './routes/stays'
+import { Route as AgentsIdRouteImport } from './routes/agents.$id'
+import { Route as BuildingsIdRouteImport } from './routes/buildings.$id'
+import { Route as DashboardBuildingsRouteImport } from './routes/dashboard.buildings'
+import { Route as NeighborhoodsIdRouteImport } from './routes/neighborhoods.$id'
+import { Route as PropertiesIdRouteImport } from './routes/properties.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgentDashboardRoute = AgentDashboardRouteImport.update({
+  id: '/agent-dashboard',
+  path: '/agent-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsRoute = AgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuildingsRoute = BuildingsRouteImport.update({
+  id: '/buildings',
+  path: '/buildings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ListPropertyRoute = ListPropertyRouteImport.update({
+  id: '/list-property',
+  path: '/list-property',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeighborhoodsRoute = NeighborhoodsRouteImport.update({
+  id: '/neighborhoods',
+  path: '/neighborhoods',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaysRoute = StaysRouteImport.update({
+  id: '/stays',
+  path: '/stays',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsIdRoute = AgentsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AgentsRoute,
+} as any)
+const BuildingsIdRoute = BuildingsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => BuildingsRoute,
+} as any)
+const DashboardBuildingsRoute = DashboardBuildingsRouteImport.update({
+  id: '/buildings',
+  path: '/buildings',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const NeighborhoodsIdRoute = NeighborhoodsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => NeighborhoodsRoute,
+} as any)
+const PropertiesIdRoute = PropertiesIdRouteImport.update({
+  id: '/properties/$id',
+  path: '/properties/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agent-dashboard': typeof AgentDashboardRoute
+  '/agents': typeof AgentsRouteWithChildren
+  '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
+  '/buildings': typeof BuildingsRouteWithChildren
+  '/compare': typeof CompareRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/favorites': typeof FavoritesRoute
+  '/list-property': typeof ListPropertyRoute
+  '/neighborhoods': typeof NeighborhoodsRouteWithChildren
+  '/pricing': typeof PricingRoute
+  '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/search': typeof SearchRoute
+  '/stays': typeof StaysRoute
+  '/agents/$id': typeof AgentsIdRoute
+  '/buildings/$id': typeof BuildingsIdRoute
+  '/dashboard/buildings': typeof DashboardBuildingsRoute
+  '/neighborhoods/$id': typeof NeighborhoodsIdRoute
+  '/properties/$id': typeof PropertiesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agent-dashboard': typeof AgentDashboardRoute
+  '/agents': typeof AgentsRouteWithChildren
+  '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
+  '/buildings': typeof BuildingsRouteWithChildren
+  '/compare': typeof CompareRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/favorites': typeof FavoritesRoute
+  '/list-property': typeof ListPropertyRoute
+  '/neighborhoods': typeof NeighborhoodsRouteWithChildren
+  '/pricing': typeof PricingRoute
+  '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/search': typeof SearchRoute
+  '/stays': typeof StaysRoute
+  '/agents/$id': typeof AgentsIdRoute
+  '/buildings/$id': typeof BuildingsIdRoute
+  '/dashboard/buildings': typeof DashboardBuildingsRoute
+  '/neighborhoods/$id': typeof NeighborhoodsIdRoute
+  '/properties/$id': typeof PropertiesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agent-dashboard': typeof AgentDashboardRoute
+  '/agents': typeof AgentsRouteWithChildren
+  '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
+  '/buildings': typeof BuildingsRouteWithChildren
+  '/compare': typeof CompareRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/favorites': typeof FavoritesRoute
+  '/list-property': typeof ListPropertyRoute
+  '/neighborhoods': typeof NeighborhoodsRouteWithChildren
+  '/pricing': typeof PricingRoute
+  '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/search': typeof SearchRoute
+  '/stays': typeof StaysRoute
+  '/agents/$id': typeof AgentsIdRoute
+  '/buildings/$id': typeof BuildingsIdRoute
+  '/dashboard/buildings': typeof DashboardBuildingsRoute
+  '/neighborhoods/$id': typeof NeighborhoodsIdRoute
+  '/properties/$id': typeof PropertiesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/agent-dashboard'
+    | '/agents'
+    | '/assistant'
+    | '/auth'
+    | '/buildings'
+    | '/compare'
+    | '/dashboard'
+    | '/favorites'
+    | '/list-property'
+    | '/neighborhoods'
+    | '/pricing'
+    | '/profile'
+    | '/reset-password'
+    | '/search'
+    | '/stays'
+    | '/agents/$id'
+    | '/buildings/$id'
+    | '/dashboard/buildings'
+    | '/neighborhoods/$id'
+    | '/properties/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agent-dashboard'
+    | '/agents'
+    | '/assistant'
+    | '/auth'
+    | '/buildings'
+    | '/compare'
+    | '/dashboard'
+    | '/favorites'
+    | '/list-property'
+    | '/neighborhoods'
+    | '/pricing'
+    | '/profile'
+    | '/reset-password'
+    | '/search'
+    | '/stays'
+    | '/agents/$id'
+    | '/buildings/$id'
+    | '/dashboard/buildings'
+    | '/neighborhoods/$id'
+    | '/properties/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/agent-dashboard'
+    | '/agents'
+    | '/assistant'
+    | '/auth'
+    | '/buildings'
+    | '/compare'
+    | '/dashboard'
+    | '/favorites'
+    | '/list-property'
+    | '/neighborhoods'
+    | '/pricing'
+    | '/profile'
+    | '/reset-password'
+    | '/search'
+    | '/stays'
+    | '/agents/$id'
+    | '/buildings/$id'
+    | '/dashboard/buildings'
+    | '/neighborhoods/$id'
+    | '/properties/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgentDashboardRoute: typeof AgentDashboardRoute
+  AgentsRoute: typeof AgentsRouteWithChildren
+  AssistantRoute: typeof AssistantRoute
+  AuthRoute: typeof AuthRoute
+  BuildingsRoute: typeof BuildingsRouteWithChildren
+  CompareRoute: typeof CompareRoute
+  DashboardRoute: typeof DashboardRouteWithChildren
+  FavoritesRoute: typeof FavoritesRoute
+  ListPropertyRoute: typeof ListPropertyRoute
+  NeighborhoodsRoute: typeof NeighborhoodsRouteWithChildren
+  PricingRoute: typeof PricingRoute
+  ProfileRoute: typeof ProfileRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SearchRoute: typeof SearchRoute
+  StaysRoute: typeof StaysRoute
+  PropertiesIdRoute: typeof PropertiesIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +308,214 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agent-dashboard': {
+      id: '/agent-dashboard'
+      path: '/agent-dashboard'
+      fullPath: '/agent-dashboard'
+      preLoaderRoute: typeof AgentDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents': {
+      id: '/agents'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof AgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/buildings': {
+      id: '/buildings'
+      path: '/buildings'
+      fullPath: '/buildings'
+      preLoaderRoute: typeof BuildingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/list-property': {
+      id: '/list-property'
+      path: '/list-property'
+      fullPath: '/list-property'
+      preLoaderRoute: typeof ListPropertyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neighborhoods': {
+      id: '/neighborhoods'
+      path: '/neighborhoods'
+      fullPath: '/neighborhoods'
+      preLoaderRoute: typeof NeighborhoodsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stays': {
+      id: '/stays'
+      path: '/stays'
+      fullPath: '/stays'
+      preLoaderRoute: typeof StaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/$id': {
+      id: '/agents/$id'
+      path: '/$id'
+      fullPath: '/agents/$id'
+      preLoaderRoute: typeof AgentsIdRouteImport
+      parentRoute: typeof AgentsRoute
+    }
+    '/buildings/$id': {
+      id: '/buildings/$id'
+      path: '/$id'
+      fullPath: '/buildings/$id'
+      preLoaderRoute: typeof BuildingsIdRouteImport
+      parentRoute: typeof BuildingsRoute
+    }
+    '/dashboard/buildings': {
+      id: '/dashboard/buildings'
+      path: '/buildings'
+      fullPath: '/dashboard/buildings'
+      preLoaderRoute: typeof DashboardBuildingsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/neighborhoods/$id': {
+      id: '/neighborhoods/$id'
+      path: '/$id'
+      fullPath: '/neighborhoods/$id'
+      preLoaderRoute: typeof NeighborhoodsIdRouteImport
+      parentRoute: typeof NeighborhoodsRoute
+    }
+    '/properties/$id': {
+      id: '/properties/$id'
+      path: '/properties/$id'
+      fullPath: '/properties/$id'
+      preLoaderRoute: typeof PropertiesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AgentsRouteChildren {
+  AgentsIdRoute: typeof AgentsIdRoute
+}
+
+const AgentsRouteChildren: AgentsRouteChildren = {
+  AgentsIdRoute: AgentsIdRoute,
+}
+
+const AgentsRouteWithChildren =
+  AgentsRoute._addFileChildren(AgentsRouteChildren)
+
+interface BuildingsRouteChildren {
+  BuildingsIdRoute: typeof BuildingsIdRoute
+}
+
+const BuildingsRouteChildren: BuildingsRouteChildren = {
+  BuildingsIdRoute: BuildingsIdRoute,
+}
+
+const BuildingsRouteWithChildren = BuildingsRoute._addFileChildren(
+  BuildingsRouteChildren,
+)
+
+interface DashboardRouteChildren {
+  DashboardBuildingsRoute: typeof DashboardBuildingsRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardBuildingsRoute: DashboardBuildingsRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
+interface NeighborhoodsRouteChildren {
+  NeighborhoodsIdRoute: typeof NeighborhoodsIdRoute
+}
+
+const NeighborhoodsRouteChildren: NeighborhoodsRouteChildren = {
+  NeighborhoodsIdRoute: NeighborhoodsIdRoute,
+}
+
+const NeighborhoodsRouteWithChildren = NeighborhoodsRoute._addFileChildren(
+  NeighborhoodsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgentDashboardRoute: AgentDashboardRoute,
+  AgentsRoute: AgentsRouteWithChildren,
+  AssistantRoute: AssistantRoute,
+  AuthRoute: AuthRoute,
+  BuildingsRoute: BuildingsRouteWithChildren,
+  CompareRoute: CompareRoute,
+  DashboardRoute: DashboardRouteWithChildren,
+  FavoritesRoute: FavoritesRoute,
+  ListPropertyRoute: ListPropertyRoute,
+  NeighborhoodsRoute: NeighborhoodsRouteWithChildren,
+  PricingRoute: PricingRoute,
+  ProfileRoute: ProfileRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SearchRoute: SearchRoute,
+  StaysRoute: StaysRoute,
+  PropertiesIdRoute: PropertiesIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
